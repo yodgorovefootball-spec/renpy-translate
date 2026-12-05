@@ -15,13 +15,9 @@ jobs:
           
       - name: Fix Decompiler Errors
         run: |
-          # Oldingi xatolarni tuzatish
           sed -i 's/language gui.language/# language gui.language/g' my-game/game/x-screens.rpy
-          sed -i 's/accent=True/accent=False/g' my-game/game/x-screens.rpy
-          
-          # Qolgan barcha "topilmadi" (not defined) xatolarini avtomatik tuzatish
-          sed -i 's/properties gui.button_properties("button")/# properties gui.button_properties("button")/g' my-game/game/x-screens.rpy
-          sed -i 's/properties gui.text_properties("input", accent=False)/# properties gui.text_properties("input", accent=False)/g' my-game/game/x-screens.rpy
+          sed -i 's/properties gui.text_properties("input", accent=True)/padding (0, 0)/g' my-game/game/x-screens.rpy
+          sed -i 's/properties gui.button_properties("button")/padding (0, 0)/g' my-game/game/x-screens.rpy
 
       - name: Download RenPy SDK
         run: |
