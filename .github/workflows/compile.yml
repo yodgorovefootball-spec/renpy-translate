@@ -13,6 +13,10 @@ jobs:
         run: |
           unzip my-game.zip
           
+      - name: Fix Decompiler Errors
+        run: |
+          sed -i 's/language gui.language/# language gui.language/g' my-game/game/x-screens.rpy
+
       - name: Download RenPy SDK
         run: |
           wget https://www.renpy.org/dl/8.0.3/renpy-8.0.3-sdk.tar.bz2
