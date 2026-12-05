@@ -15,12 +15,14 @@ jobs:
           
       - name: Fix Decompiler Errors
         run: |
-          # Oldingi va yangi xatolarni tuzatish
           sed -i 's/accent=True/accent=False/g' my-game/game/x-screens.rpy
           sed -i 's/language gui.language/# language gui.language/g' my-game/game/x-screens.rpy
           sed -i 's/properties gui.button_properties("button")/padding (0, 0)/g' my-game/game/x-screens.rpy
           sed -i 's/properties gui.text_properties("hyperlink".*/padding (0, 0)/g' my-game/game/x-screens.rpy
           sed -i 's/gui.bar_size/30/g' my-game/game/x-screens.rpy
+          # YANGI: bar (chiziq) bilan bog'liq xatolarni tuzatish
+          sed -i 's/gui.bar_borders/(0, 0, 0, 0)/g' my-game/game/x-screens.rpy
+          sed -i 's/gui.bar_tile/False/g' my-game/game/x-screens.rpy
 
       - name: Download RenPy SDK
         run: |
