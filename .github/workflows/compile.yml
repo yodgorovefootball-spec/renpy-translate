@@ -1,0 +1,30 @@
+name: Compile RenPy
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Unzip Game Files
+        run: |
+          unzip my-game.zip
+          
+      - name: Download RenPy SDK
+        run: |
+          wget https://www.renpy.org/dl/8.0.3/renpy-8.0.3-sdk.tar.bz2
+          tar -xjf renpy-8.0.3-sdk.tar.bz2
+
+      - name: Compile Game
+        run: |
+          cd renpy-8.0.3-sdk
+          SDL_VIDEODRIVER=dummy ./renpy.sh "$GITHUB_WORKSPACE/my-game" compile
+
+      - name: Upload rpyc files
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-rpyc
+          path: my-game/game/*.rpyc
